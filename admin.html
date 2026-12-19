@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505">
+<title>SmartToolsHub | Secure Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><a href="./" class="brand"><span class="brand-logo">S<span>H</span></span><b>SmartTools<span>Hub</span></b></a><a class="back-link" href="./">View Website ↗</a></header>
+<main>
+  <section class="login-card" id="loginView">
+    <div class="lock-icon">♙</div><p class="eyebrow">PRIVATE AREA</p><h1>Admin Login</h1><p class="muted">Sign in with your authorized administrator account.</p>
+    <form id="loginForm">
+      <label for="email">Admin Email</label><input id="email" type="email" autocomplete="username" required placeholder="you@example.com">
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+      <button class="primary full" id="loginButton" type="submit">Sign In Securely</button>
+    </form><p class="status" id="loginStatus" role="status"></p>
+    <p class="tiny">Accounts cannot be created from this page. The project owner must create the admin account and grant its UID access in Firestore.</p>
+  </section>
+
+  <section id="dashboardView" hidden>
+    <div class="dashboard-heading"><div><p class="eyebrow">CONTROL CENTER</p><h1>Admin Dashboard</h1><p class="muted" id="signedInAs"></p></div><button id="logoutButton" class="secondary">Sign Out</button></div>
+    <div class="notice"><b>Admin-only access.</b> Firestore Security Rules enforce permissions. Hiding this page is not the security boundary.</div>
+    <section class="panel">
+      <div class="panel-title"><h2 id="formHeading">Add a new post</h2><span class="pill">PUBLISHER</span></div>
+      <form id="postForm">
+        <label for="title">App title *</label><input id="title" maxlength="120" required placeholder="Enter app name">
+        <label for="date">Display date</label><input id="date" maxlength="60" placeholder="e.g. December 19, 2026">
+        <label for="description">Description</label><textarea id="description" maxlength="5000" placeholder="Write a short description..."></textarea>
+        <label for="image">Cover image URL</label><input id="image" type="url" placeholder="https://example.com/cover.jpg">
+        <label for="appUrl">App link *</label><input id="appUrl" type="url" required placeholder="https://your-app-link.com">
+        <label for="resourceUrl">Optional resource link</label><input id="resourceUrl" type="url" placeholder="https://...">
+        <label class="check-row"><input id="published" type="checkbox" checked> Publish immediately</label>
+        <div class="actions"><button class="primary" type="submit" id="saveButton">Save Post</button><button class="secondary" type="button" id="cancelEditButton" hidden>Cancel Edit</button></div>
+      </form><p class="status" id="formStatus" role="status"></p>
+    </section>
+    <section class="panel posts-panel"><div class="panel-title"><h2>Manage posts</h2><span id="postCount" class="pill">0 POSTS</span></div><div id="adminPosts"><p class="muted">Loading posts...</p></div></section>
+  </section>
+</main>
+<footer>SmartToolsHub · Secure Admin</footer>
+<script type="module" src="admin.js"></script>
+</body></html>

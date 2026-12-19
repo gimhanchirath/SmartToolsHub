@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
+    match /admins/{userId} {
+      // An admin can check only their own admin record.
+      // Only the project owner may create/change admin records in Firebase Console.
+      allow get: if request.auth != null && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+
+    match /posts/{postId} {
+      // Anyone can read published posts. Admins can read drafts too.
+      allow get, list: if (resource.data.published == true) || isAdmin();
+
+      // Only a verified admin may create, edit or delete posts.
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'title', 'date', 'description', 'image', 'appUrl',
+          'resourceUrl', 'published', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'title', 'date', 'description', 'image', 'appUrl',
+          'resourceUrl', 'published', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 5000
+        && request.resource.data.appUrl is string
+        && request.resource.data.appUrl.matches('https?://.+')
+        && request.resource.data.image is string
+        && request.resource.data.resourceUrl is string
+        && request.resource.data.date is string
+        && request.resource.data.published is bool;
+
+      allow update: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'title', 'date', 'description', 'image', 'appUrl',
+          'resourceUrl', 'published', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'title', 'date', 'description', 'image', 'appUrl',
+          'resourceUrl', 'published', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 5000
+        && request.resource.data.appUrl is string
+        && request.resource.data.appUrl.matches('https?://.+')
+        && request.resource.data.image is string
+        && request.resource.data.resourceUrl is string
+        && request.resource.data.date is string
+        && request.resource.data.published is bool;
+
+      allow delete: if isAdmin();
+    }
+  }
+}
